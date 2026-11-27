@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import ImageSlot from '../components/layout/ImageSlot.vue'
+import NotFoundState from '../components/layout/NotFoundState.vue'
 import TagList from '../components/layout/TagList.vue'
 import { getPostBySlug, formatPostDate } from '../content/blog'
 
@@ -28,11 +29,11 @@ const post = computed(() => getPostBySlug(props.slug))
     <div class="markdown-body" v-html="post.html" />
   </div>
 
-  <div v-else class="post-detail-missing">
-    <h1>Entrada no encontrada</h1>
-    <p class="text-muted">No existe ninguna entrada con ese identificador.</p>
-    <RouterLink class="btn btn-secondary" :to="{ name: 'blog' }">Volver al blog</RouterLink>
-  </div>
+  <NotFoundState
+    v-else
+    title="Entrada no encontrada"
+    message="No existe ninguna entrada con ese identificador."
+  />
 </template>
 
 <style scoped>
@@ -52,11 +53,5 @@ const post = computed(() => getPostBySlug(props.slug))
   width: 100%;
   height: 320px;
   margin-bottom: var(--space-4);
-}
-.post-detail-missing {
-  padding: var(--space-8) var(--space-4);
-  max-width: 640px;
-  margin: 0 auto;
-  text-align: center;
 }
 </style>
