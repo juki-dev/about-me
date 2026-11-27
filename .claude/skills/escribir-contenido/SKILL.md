@@ -5,9 +5,11 @@ description: Voz y tono del portafolio de juki-dev para redactar, reescribir o r
 
 # Voz y tono — contenido del portafolio
 
-Esta skill codifica cómo suena el contenido de este sitio. Los patrones salen
-de los archivos que ya viven en `content/`: son la referencia, no un ideal.
-Cuando dudes, abre un archivo existente y copia su forma.
+Esta skill codifica cómo suena el contenido de este sitio. Cuando ya hay
+entradas publicadas en `content/blog/` o `content/projects/`, son la
+referencia: ante la duda, abre una y copia su forma. Mientras no las haya,
+esta skill es la única referencia; los ejemplos que cita vienen de textos que
+ya no están en el repositorio.
 
 ## Principio rector
 
