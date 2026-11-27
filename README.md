@@ -213,6 +213,7 @@ npm run dev        # http://localhost:5173
 | `npm run build`        | Checks images and types, then generates `dist/`.   |
 | `npm run preview`      | Serves the generated build.                        |
 | `npm test`             | Runs the tests with Vitest.                        |
+| `npm run lint`         | Lints the code and fixes what it can.              |
 | `npm run check:images` | Checks the images referenced under `content/`.     |
 
 ## Deployment
