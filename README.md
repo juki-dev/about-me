@@ -1,7 +1,7 @@
 # about-me
 
 Personal portfolio of **Cristian Leandro Henao Santa**
-([juki-dev](https://github.com/juki-dev)), IoT and Full-Stack Engineer.
+([juki-dev](https://github.com/juki-dev)), Senior Cloud & Full-Stack Engineer.
 
 It is a static site generated from markdown content: every project and every
 blog post is an `index.md` file inside its own folder. That content sits next
@@ -16,8 +16,13 @@ Development preview: <https://juki-dev.github.io/about-me/>
 
 ## About me
 
-- **Role:** IoT and Full-Stack Engineer.
-- **Tech stack:** AWS, Python, Vue, TypeScript, Docker and MongoDB.
+- **Role:** Senior Cloud & Full-Stack Engineer.
+- **Summary:** I design and build complete products in the cloud, from the
+  Vue and Nuxt interface to the Node.js and Python backend on AWS. My
+  electronic engineering background lets me take those solutions down to the
+  hardware with IoT.
+- **Tech stack:** AWS, Node.js, Python, Vue, Nuxt, TypeScript, Docker and
+  MongoDB.
 - **Certification:** AWS Certified Cloud Practitioner (Foundational).
 - **Education:** Electronic Engineering, Universidad Nacional de Colombia
   (2013 – 2018).
