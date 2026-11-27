@@ -70,6 +70,7 @@ its own page (`/projects/<slug>` and `/blog/<slug>`).
 │   └── styles/          # design tokens and global styles
 ├── public/              # files served as they are
 ├── scripts/             # content image validation
+├── compose.yaml         # local development with Docker
 ├── infra/               # AWS infrastructure (CDK)
 ├── .claude/             # writing agent and skills
 └── .github/workflows/   # deployments
@@ -199,6 +200,42 @@ Either way, review the diff before publishing. HTML generated from markdown is
 not sanitized, because the content is treated as trusted.
 
 ## Local development
+
+### With Docker
+
+Requires only Docker with Compose. The development server runs in the
+background at <http://localhost:5173> and reloads on every file change.
+
+The container runs as user `1000:1000`. If `id -u` returns something else, set
+the user once before the first start (`.env` is ignored by git):
+
+```bash
+echo "DOCKER_USER=$(id -u):$(id -g)" >> .env
+```
+
+Then start the server:
+
+```bash
+docker compose up -d
+```
+
+| Command                            | What it does                                  |
+| ---------------------------------- | --------------------------------------------- |
+| `docker compose logs -f`           | Follows the server output.                    |
+| `docker compose restart`           | Restarts and installs any new dependencies.   |
+| `docker compose stop`              | Stops the server until it is started again.   |
+| `docker compose down`              | Removes the container.                        |
+| `docker compose exec web npm test` | Runs a script inside the container.           |
+
+The first start takes a moment while dependencies are installed into
+`node_modules`, which is shared with the host. The container comes back on its
+own after a reboot unless it was stopped. To use another port, set `DEV_PORT`:
+
+```bash
+DEV_PORT=8080 docker compose up -d
+```
+
+### Without Docker
 
 Requires Node.js 22 (the exact version is in `.nvmrc`).
 
