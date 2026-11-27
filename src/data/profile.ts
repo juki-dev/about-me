@@ -6,7 +6,7 @@ export const profile = {
   firstName: "Cristian Leandro",
   lastName: "Henao Santa",
   role: "IoT and Full-Stack Engineer",
-  email: "jukidev13@gmail.com",
+  email: "cristian@jukidev.com",
   linkedinUrl: "https://www.linkedin.com/in/cristianleandrohenaosanta/",
   githubUrl: "https://github.com/juki-dev",
   // Image paths relative to public/. Keep null to show the placeholder;
