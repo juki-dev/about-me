@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import BlueprintFrame from '../components/layout/BlueprintFrame.vue'
+import EmptyState from '../components/layout/EmptyState.vue'
 import ImageSlot from '../components/layout/ImageSlot.vue'
 import SectionHeading from '../components/layout/SectionHeading.vue'
 import { posts, formatPostDate } from '../content/blog'
@@ -9,7 +10,7 @@ import { posts, formatPostDate } from '../content/blog'
   <div class="blog-page">
     <SectionHeading title="Blog" subtitle="Todas las entradas, de más reciente a más antigua." />
 
-    <div class="blog-page-grid">
+    <div v-if="posts.length" class="blog-page-grid">
       <RouterLink
         v-for="post in posts"
         :key="post.slug"
@@ -24,6 +25,8 @@ import { posts, formatPostDate } from '../content/blog'
         </BlueprintFrame>
       </RouterLink>
     </div>
+
+    <EmptyState v-else message="Aún no hay entradas publicadas." />
   </div>
 </template>
 

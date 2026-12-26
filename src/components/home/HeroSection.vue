@@ -42,6 +42,8 @@ import { profile, techTags } from '../../data/profile'
       <p class="hero-role">{{ profile.role }}</p>
     </div>
 
+    <p class="hero-summary">{{ profile.summary }}</p>
+
     <TagList class="hero-tags" :tags="techTags.map((t) => t.label)" variant="outline" />
   </section>
 </template>
@@ -94,6 +96,13 @@ import { profile, techTags } from '../../data/profile'
   font-family: var(--font-heading);
   letter-spacing: 0.04em;
   text-transform: uppercase;
+}
+.hero-summary {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  max-width: 560px;
+  color: var(--color-bg);
 }
 .hero-tags {
   position: relative;

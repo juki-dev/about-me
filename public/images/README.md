@@ -1,96 +1,73 @@
-# Imágenes del portafolio
+# Portfolio images
 
-El sitio tiene **dos lugares** para imágenes, según a qué pertenezcan.
+Images live in **one of two places**, depending on what they belong to.
 
-## 1. Imágenes de contenido → dentro de la carpeta del post
+## 1. Content images → inside the entry's folder
 
-Cada post y cada proyecto es una **carpeta**: un `index.md` con el texto y,
-al lado, las imágenes que usa. El nombre de la carpeta es el slug de la URL.
+Every blog post and every project is a **folder**: an `index.md` with the text
+and, next to it, the images it uses. The folder name is the URL slug.
 
 ```
-content/blog/mi-post/
+content/blog/my-post/
 ├── index.md
-├── portada.jpg
-├── diagrama.png
-└── capturas/
-    └── antes.png
+├── cover.jpg
+├── diagram.png
+└── screenshots/
+    └── before.png
 ```
 
-Y se referencian con una ruta **relativa al `index.md`**, que casi siempre es
-solo el nombre del archivo:
+They are referenced with a path **relative to `index.md`**, which is usually
+just the file name:
 
 ```markdown
 ---
-image: portada.jpg
+image: cover.jpg
 ---
 
-![Diagrama del flujo](diagrama.png)
-![Estado previo](capturas/antes.png)
+![Diagrama del flujo](diagram.png)
+![Estado previo](screenshots/before.png)
 ```
 
-Eso es todo: dejas el archivo en la carpeta y lo nombras. Vite las indexa en
-build (`src/content/images.ts`), les pone hash de contenido y les antepone la
-BASE_URL, así que la misma referencia funciona en local (`/`) y en GitHub
-Pages (`/about-me/`) sin editar nada después de desplegar.
+That is all it takes: drop the file in the folder and name it. Vite indexes the
+images at build time (`src/content/images.ts`), adds a content hash and
+prefixes `BASE_URL`, so the same reference works locally (`/`) and on GitHub
+Pages (`/about-me/`) with no edits after deploying.
 
-Crear una entrada nueva es crear la carpeta con su `index.md` dentro. Una
-carpeta sin `index.md` no se publica, y el build lo avisa en vez de dejarla
-pasar en silencio.
+Creating an entry means creating the folder with its `index.md` inside. A
+folder without an `index.md` is not published, and the build fails instead of
+letting it pass silently.
 
-Ventajas de este camino sobre `public/`:
+Why this is preferred over `public/`:
 
-- **Cache-busting automático.** El nombre publicado incluye un hash del
-  contenido; si cambias la imagen, cambia la URL y el navegador no sirve la
-  vieja.
-- **El build falla si falta la imagen.** `npm run check:images` (parte de
-  `npm run build`) recorre los `index.md` y corta el build ante una referencia
-  que no existe, en vez de dejar un `<img>` roto en producción.
-- **El post es una unidad.** Lo mueves, lo archivas o lo borras entero, sin
-  imágenes huérfanas en otra carpeta.
-- Las imágenes menores a 4 KB se incrustan como data URI, sin pedido HTTP.
+- **Automatic cache busting.** The published name includes a content hash, so a
+  changed image gets a new URL and the browser never serves the old one.
+- **The build fails on a missing image.** `npm run check:images` (part of
+  `npm run build`) walks every `index.md` and stops the build on a reference to
+  a file that does not exist, instead of shipping a broken `<img>`.
+- **An entry is a single unit.** It can be moved, archived or deleted as a
+  whole, leaving no orphaned images elsewhere.
+- Images under 4 KB are inlined as data URIs, with no extra HTTP request.
 
-### Escapes disponibles
+### Other reference forms
 
-- URL absoluta (`https://…`) o `data:` → pasa intacta.
-- `images/…` → sigue apuntando a `public/images/` (útil para algo compartido
-  entre varios posts, como el logo).
-- `/content/blog/otro-post/x.png` → la carpeta de otro post.
+- Absolute URL (`https://…`) or `data:` → passed through untouched.
+- `images/…` → points to `public/images/` (useful for something shared between
+  entries, such as the logo).
+- `/content/blog/other-post/x.png` → another entry's folder.
 
-## 2. Imágenes de interfaz → `public/images/`
+## 2. Interface images → `public/images/`
 
-Foto de perfil, logo y logos de trayectoria no pertenecen a ningún `.md`: son
-datos de la interfaz. Siguen en `public/images/**` y se referencian con una
-ruta relativa a `public/` (sin `/` inicial), p. ej.
-`images/trayectoria/edu-1.png`. `src/utils/assets.ts` les antepone la
-BASE_URL.
+The profile photo, the logo and the background logos do not belong to any
+markdown file: they are interface data. They live under `public/images/` and
+are referenced by a path relative to `public/` (no leading `/`), for example
+`images/trayectoria/unal.svg`. `src/utils/assets.ts` prefixes `BASE_URL`.
 
-- Foto y logo → `photo` / `logo` en `src/data/profile.ts`.
-- Logos de trayectoria → campo `logo` en `src/data/trayectoria.ts`.
+| Folder                       | Content                      | Referenced from                                 |
+| ---------------------------- | ---------------------------- | ----------------------------------------------- |
+| `public/images/profile/`     | Hero photo                   | `profile.photo` in `src/data/profile.ts`        |
+| `public/images/logo/`        | Navigation bar logo          | `profile.logo` in `src/data/profile.ts`         |
+| `public/images/trayectoria/` | Course and organization logos | `logo` field in `src/data/trayectoria.ts`       |
 
-Mientras el campo esté en `null`, la interfaz muestra un marcador de posición,
-así que el layout nunca se rompe por una imagen faltante.
-
-## Imágenes pendientes
-
-### Perfil — `public/images/profile/`
-- [ ] `images/profile/avatar.jpg` — foto del hero (cuadrada, ~440×440) →
-  `profile.photo`
-
-### Marca — `public/images/logo/`
-- [x] `images/logo/juki-dev.png` — logo de la barra de navegación
-
-### Trayectoria — `public/images/trayectoria/` (campo `logo` en `src/data/trayectoria.ts`)
-- [ ] `images/trayectoria/course-1.png` … `course-4.png`
-- [ ] `images/trayectoria/edu-1.png`, `edu-2.png`
-- [ ] `images/trayectoria/vol-1.png` … `vol-3.png`
-
-### Portadas de contenido (campo `image` en cada `index.md`, junto a él)
-- [ ] `content/projects/sensor-fleet-dashboard/portada.jpg`
-- [ ] `content/projects/inventory-manager/portada.jpg`
-- [ ] `content/projects/cicd-pipeline-toolkit/portada.jpg`
-- [ ] `content/projects/telemetry-analytics/portada.jpg`
-- [ ] `content/projects/client-portal/portada.jpg`
-- [ ] `content/projects/edge-gateway-firmware/portada.jpg`
-- [ ] `content/blog/disenando-arquitecturas-iot-resilientes/portada.jpg`
-- [ ] `content/blog/de-monolito-a-microservicios-con-docker/portada.jpg`
-- [ ] `content/blog/typescript-en-equipos-full-stack/portada.jpg`
+While a field is `null`, the interface shows a placeholder. These data paths
+are **not** covered by `npm run check:images`, so a mistyped file name shows up
+as a broken image: check it with `npm run dev` after changing one.

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import BlueprintFrame from '../layout/BlueprintFrame.vue'
+import EmptyState from '../layout/EmptyState.vue'
 import ImageSlot from '../layout/ImageSlot.vue'
 import TagList from '../layout/TagList.vue'
 import { projects } from '../../content/projects'
@@ -17,7 +18,7 @@ const loop = computed(() => [
     <h2 class="projects-title">Projects</h2>
     <p class="projects-subtitle text-muted">Una selección de proyectos recientes.</p>
 
-    <div class="jd-marquee-wrap projects-marquee">
+    <div v-if="projects.length" class="jd-marquee-wrap projects-marquee">
       <div class="jd-marquee-track projects-track">
         <RouterLink
           v-for="proj in loop"
@@ -36,7 +37,12 @@ const loop = computed(() => [
       </div>
     </div>
 
-    <div class="projects-cta">
+    <!-- The section has no side padding, so the empty state gets a wrapper. -->
+    <div v-else class="projects-empty">
+      <EmptyState message="Aún no hay proyectos publicados." />
+    </div>
+
+    <div v-if="projects.length" class="projects-cta">
       <RouterLink class="btn btn-secondary" :to="{ name: 'projects' }">Ver todos los proyectos</RouterLink>
     </div>
   </section>
@@ -81,6 +87,9 @@ const loop = computed(() => [
 .projects-card-img {
   width: 100%;
   height: 150px;
+}
+.projects-empty {
+  padding: 0 var(--space-4);
 }
 .projects-cta {
   text-align: center;

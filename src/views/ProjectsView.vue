@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import BlueprintFrame from '../components/layout/BlueprintFrame.vue'
+import EmptyState from '../components/layout/EmptyState.vue'
 import ImageSlot from '../components/layout/ImageSlot.vue'
 import TagList from '../components/layout/TagList.vue'
 import SectionHeading from '../components/layout/SectionHeading.vue'
@@ -10,7 +11,7 @@ import { projects } from '../content/projects'
   <div class="projects-page">
     <SectionHeading title="Projects" subtitle="Todos los proyectos, de más reciente a más antiguo." />
 
-    <div class="projects-page-grid">
+    <div v-if="projects.length" class="projects-page-grid">
       <RouterLink
         v-for="proj in projects"
         :key="proj.slug"
@@ -26,6 +27,8 @@ import { projects } from '../content/projects'
         </BlueprintFrame>
       </RouterLink>
     </div>
+
+    <EmptyState v-else message="Aún no hay proyectos publicados." />
   </div>
 </template>
 

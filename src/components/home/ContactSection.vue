@@ -6,7 +6,7 @@ import { profile } from '../../data/profile'
 <template>
   <section id="contact" class="contact">
     <h2>Contact</h2>
-    <p class="contact-copy text-muted">¿Tienes un proyecto de IoT o desarrollo full-stack en mente? Hablemos.</p>
+    <p class="contact-copy text-muted">¿Tienes un proyecto cloud, full-stack o IoT en mente? Hablemos.</p>
     <div class="contact-actions">
       <BlueprintFrame tag="a" class="btn btn-primary" :href="`mailto:${profile.email}`">
         Escribir un correo

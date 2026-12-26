@@ -1,0 +1,27 @@
+# Local development environment. Runs the Vite dev server in the background:
+#   docker compose up -d
+# Production is not built from here; see .github/workflows and infra/.
+name: about-me
+
+services:
+  web:
+    # Keep in step with .nvmrc.
+    image: node:22.23.1-bookworm-slim
+    # Must match the owner of this folder, so nothing is written as another
+    # user. Set DOCKER_USER in .env when `id -u` is not 1000.
+    user: '${DOCKER_USER:-1000:1000}'
+    working_dir: /app
+    environment:
+      HOME: /tmp
+    # --no-save keeps package-lock.json untouched.
+    command: sh -c "npm install --no-save && npm run dev -- --host"
+    ports:
+      # Reachable from this machine only.
+      - '127.0.0.1:${DEV_PORT:-5173}:5173'
+    volumes:
+      # Source and node_modules are shared with the host.
+      - .:/app
+    # Comes back on its own after a reboot or a Docker restart, until it is
+    # stopped by hand.
+    restart: unless-stopped
+    init: true

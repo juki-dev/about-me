@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import BlueprintFrame from '../layout/BlueprintFrame.vue'
+import EmptyState from '../layout/EmptyState.vue'
 import ImageSlot from '../layout/ImageSlot.vue'
 import { posts, formatPostDate } from '../../content/blog'
 
@@ -12,7 +13,7 @@ const latest = computed(() => posts.slice(0, 3))
     <h2 class="blog-title">Blog</h2>
     <p class="blog-subtitle text-muted">Últimas entradas.</p>
 
-    <div class="blog-grid">
+    <div v-if="latest.length" class="blog-grid">
       <BlueprintFrame v-for="post in latest" :key="post.slug" tag="article" class="card blog-card">
         <ImageSlot :src="post.image" shape="rect" placeholder="Imagen del post" class="blog-card-img" />
         <div class="card-meta">{{ formatPostDate(post.date) }}</div>
@@ -28,7 +29,9 @@ const latest = computed(() => posts.slice(0, 3))
       </BlueprintFrame>
     </div>
 
-    <div class="blog-cta">
+    <EmptyState v-else message="Aún no hay entradas publicadas." />
+
+    <div v-if="latest.length" class="blog-cta">
       <RouterLink class="btn btn-secondary" :to="{ name: 'blog' }">Ver todas las entradas</RouterLink>
     </div>
   </section>

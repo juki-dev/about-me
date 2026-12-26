@@ -9,8 +9,8 @@ and need no AWS resources.
 
 ## Requirements
 
-- Node 22+ (the app runs straight off `bin/infra.ts` using Node's native type
-  stripping, so there is no ts-node and no build step)
+- Node 22.18+ (the app runs straight off `bin/infra.ts` using Node's native
+  type stripping, so there is no ts-node and no build step)
 - AWS credentials with permission to create S3, CloudFront and IAM resources
 - `npm install` inside this directory
 

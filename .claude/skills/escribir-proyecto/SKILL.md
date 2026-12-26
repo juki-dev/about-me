@@ -41,7 +41,10 @@ Lee `content/projects/*/index.md` y saca de ahí, **sin preguntar nada**:
 | Vocabulario de `tags` | Los tags ya usados en todo `content/` |
 | Vocabulario de `kicker` | `IoT`, `Web app`, `DevOps`, `Data` y los que haya |
 | `slug` | Del `title` en inglés: minúsculas, guiones, sin tildes |
-| `image` | Si existe el archivo en `public/images/projects/`; si no, `null` |
+| `image` | El nombre del archivo, si existe en `content/projects/<slug>/`; si no, `null` |
+
+Si todavía no hay ninguna ficha publicada, `order` empieza en 1 y el
+vocabulario es el que lista `escribir-contenido`.
 
 Preguntar algo que estaba en el repo o en el borrador es el peor error de
 esta skill. Cada pregunta que haces gasta la paciencia del autor: reserva
