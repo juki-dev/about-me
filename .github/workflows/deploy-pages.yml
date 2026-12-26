@@ -40,6 +40,10 @@ jobs:
         env:
           # Project sites live under /<repo>/ — must match the repo name.
           BASE_PATH: /about-me/
+          # The chat only appears when both repository variables are set
+          # (Settings → Secrets and variables → Actions → Variables).
+          VITE_CHAT_WIDGET_URL: ${{ vars.CHAT_WIDGET_URL }}
+          VITE_CHAT_API_URL: ${{ vars.CHAT_API_URL }}
 
       - name: Add SPA fallback
         # GitHub Pages has no server-side routing; serving the built
